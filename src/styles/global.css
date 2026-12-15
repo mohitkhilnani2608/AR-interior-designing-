@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ArchSpace Global Styles & Layout Primitives
+   DesignLens Global Styles & Layout Primitives
    ========================================================================== */
 
 *,
@@ -245,6 +245,14 @@ ol {
     grid-template-columns: 1fr;
     gap: var(--s-4);
   }
+}
+
+/* Touch-friendly range sliders */
+input[type='range'] {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 /* Page Shell Offset for Fixed Navbar */

@@ -18,7 +18,7 @@ const STAGES = [
     icon: CheckCircle2,
     step: 'Step 03',
     title: 'Validate clearances & ergonomics',
-    body: 'ArchSpace continuously checks object footprints against room walls and neighboring furniture, surfacing real-time overlap warnings and occupancy percentages before you commit.',
+    body: 'DesignLens continuously checks object footprints against room walls and neighboring furniture, surfacing real-time overlap warnings and occupancy percentages before you commit.',
   },
   {
     icon: Smartphone,
@@ -36,7 +36,7 @@ export default function HowItWorks() {
           <div className="section-head__copy">
             <span className="t-label">Spatial Design Workflow</span>
             <h1 className="t-h2" style={{ marginTop: 6 }}>
-              How ArchSpace bridges room planning and AR
+              How DesignLens bridges room planning and AR
             </h1>
             <p className="t-lead">
               Built around true-to-scale spatial validation so you confirm fit, circulation, and
@@ -93,7 +93,7 @@ export default function HowItWorks() {
               3D Studio Preview vs. Live WebXR AR
             </h2>
             <p style={{ color: 'var(--ink-secondary)', marginTop: 12, fontSize: 'var(--t-small)' }}>
-              Desktop browsers rarely include SLAM spatial tracking hardware. ArchSpace detects
+              Desktop browsers rarely include SLAM spatial tracking hardware. DesignLens detects
               browser WebXR (immersive-ar and hit-test) and getUserMedia capabilities at
               runtime—offering true hit-test floor placement on supported Android ARCore devices,
               camera overlay calibration where a webcam exists, and a calibrated 1:1 3D scale view

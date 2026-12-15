@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer__grid">
           <div>
-            <div className="footer__brand">ARCHSPACE</div>
+            <div className="footer__brand">DESIGNLENS</div>
             <p className="footer__tagline">
               True-to-scale 3D interior design and spatial AR planning for residential rooms, studios,
               and modern furniture collections.
@@ -61,7 +61,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/about" className="footer__link">
-                  About ArchSpace
+                  About DesignLens
                 </Link>
               </li>
             </ul>
@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© {CURRENT_YEAR} ArchSpace Interior Technologies. All rights reserved.</span>
+          <span>© {CURRENT_YEAR} DesignLens Interior Technologies. All rights reserved.</span>
           <span>Photographs via Wikimedia Commons &amp; Unsplash (CC0 / CC BY).</span>
         </div>
       </div>

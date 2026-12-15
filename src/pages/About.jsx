@@ -7,7 +7,7 @@ export default function About() {
       <div className="wrap">
         <div className="split-2" style={{ marginBottom: 64 }}>
           <div>
-            <span className="t-label">About ArchSpace</span>
+            <span className="t-label">About DesignLens</span>
             <h1 className="t-h2" style={{ marginTop: 8 }}>
               Architectural clarity for everyday spaces
             </h1>
@@ -16,7 +16,7 @@ export default function About() {
               walkway clearance, and how finishes read together in natural light.
             </p>
             <p style={{ color: 'var(--ink-secondary)', marginTop: 16 }}>
-              ArchSpace combines a lightweight, metric-accurate Three.js room planner with WebXR
+              DesignLens combines a lightweight, metric-accurate Three.js room planner with WebXR
               augmented reality checks—built with clean modular separation between UI, spatial
               validation, and persistence so designs transition effortlessly from local browser
               drafts to cloud-backed workflows.

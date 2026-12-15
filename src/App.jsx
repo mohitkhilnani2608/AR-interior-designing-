@@ -5,6 +5,7 @@ import { AppProvider } from './context/AppContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MobileDock from './components/MobileDock';
 import AuthModal from './components/AuthModal';
 
 import Home from './pages/Home';
@@ -61,6 +62,7 @@ function AppShell() {
         </ErrorBoundary>
       </main>
       {!isStudio && <Footer />}
+      {!isStudio && <MobileDock />}
       <AuthModal />
     </>
   );

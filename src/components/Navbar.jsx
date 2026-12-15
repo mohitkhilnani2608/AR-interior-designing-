@@ -27,7 +27,7 @@ export default function Navbar() {
 
         <Link to="/" className="nav__brand" onClick={closeDrawer}>
           <span className="nav__mark" aria-hidden="true" />
-          <span>ARCHSPACE</span>
+          <span>DESIGNLENS</span>
         </Link>
 
         <nav className="nav__links" aria-label="Primary navigation">

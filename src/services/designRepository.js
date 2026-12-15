@@ -2,6 +2,13 @@ import { INSPIRATIONS } from '../data/inspirations';
 import { createInstanceId } from '../utils/spatialValidation';
 
 const STORAGE_KEYS = {
+  DESIGNS: 'designlens.v1.designs',
+  SAVED_INSPIRATIONS: 'designlens.v1.savedInspirations',
+  USER: 'designlens.v1.user',
+  INITIALIZED: 'designlens.v1.seeded',
+};
+
+const LEGACY_STORAGE_KEYS = {
   DESIGNS: 'archspace.v1.designs',
   SAVED_INSPIRATIONS: 'archspace.v1.savedInspirations',
   USER: 'archspace.v1.user',
@@ -38,6 +45,18 @@ function buildProjectFromInspiration(insp, nameOverride, daysAgo = 0) {
 function ensureSeeded() {
   if (typeof window === 'undefined') return;
   if (localStorage.getItem(STORAGE_KEYS.INITIALIZED)) return;
+
+  // Migrate existing data from archspace.v1.* if present
+  if (localStorage.getItem(LEGACY_STORAGE_KEYS.INITIALIZED)) {
+    const legacyDesigns = localStorage.getItem(LEGACY_STORAGE_KEYS.DESIGNS);
+    const legacySaved = localStorage.getItem(LEGACY_STORAGE_KEYS.SAVED_INSPIRATIONS);
+    const legacyUser = localStorage.getItem(LEGACY_STORAGE_KEYS.USER);
+    if (legacyDesigns) localStorage.setItem(STORAGE_KEYS.DESIGNS, legacyDesigns);
+    if (legacySaved) localStorage.setItem(STORAGE_KEYS.SAVED_INSPIRATIONS, legacySaved);
+    if (legacyUser) localStorage.setItem(STORAGE_KEYS.USER, legacyUser);
+    localStorage.setItem(STORAGE_KEYS.INITIALIZED, '1');
+    return;
+  }
 
   const starterProjects = [
     buildProjectFromInspiration(INSPIRATIONS[0], 'Lakeview Living Residence', 1),

@@ -304,11 +304,12 @@ export default function ARPreviewModal({
           <div
             style={{
               position: 'relative',
-              height: 360,
+              height: 'clamp(250px, 38dvh, 360px)',
               borderRadius: 'var(--r-md)',
               overflow: 'hidden',
               border: '1px solid var(--hairline-strong)',
               backgroundColor: activeMode === 'camera-ar' ? '#181A18' : '#EAE4D7',
+              touchAction: 'none',
             }}
           >
             {activeMode === 'camera-ar' && (

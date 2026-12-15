@@ -63,7 +63,7 @@ export function AppProvider({ children }) {
   const signOut = useCallback(() => {
     designRepository.signOut();
     setUser(null);
-    showToast('Signed out of ArchSpace', 'warning');
+    showToast('Signed out of DesignLens', 'warning');
   }, [showToast]);
 
   return (

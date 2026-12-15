@@ -35,7 +35,7 @@ export default function AuthModal() {
           <div>
             <span className="t-label">Local Workspace Profile</span>
             <h2 id="auth-modal-title" className="t-h3" style={{ marginTop: 4 }}>
-              Sign in to ArchSpace
+              Sign in to DesignLens
             </h2>
           </div>
           <button

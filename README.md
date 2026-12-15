@@ -1,4 +1,4 @@
-# ArchSpace — AR Interior Designing Platform
+# DesignLens — Visualize Your Space Before You Design
 
 Interactive 3D interior design and spatial AR planning web application built with React, Vite, Three.js, React Three Fiber, and WebXR.
 

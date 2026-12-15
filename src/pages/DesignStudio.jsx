@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { ArrowLeft, Camera } from 'lucide-react';
+import { ArrowLeft, Camera, RotateCw, Trash2, SlidersHorizontal } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import { useHistory } from '../hooks/useHistory';
@@ -89,6 +89,10 @@ export default function DesignStudio() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [arOpen, setArOpen] = useState(() => searchParams.get('ar') === '1');
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [isMobileStudio, setIsMobileStudio] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 960 : false
+  );
+  const [mobilePanel, setMobilePanel] = useState('catalogue'); // catalogue | properties | room
 
   const shellRef = useRef(null);
   const dragSnapshotRef = useRef(null);
@@ -103,6 +107,15 @@ export default function DesignStudio() {
     }
     // Run once on mount to clean incoming query params
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Track mobile/tablet studio breakpoint
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 960px)');
+    const update = () => setIsMobileStudio(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   // Sync fullscreen state
@@ -297,13 +310,17 @@ export default function DesignStudio() {
 
   const activeArSku = selectedItem ? getFurnitureById(selectedItem.furnitureId) : null;
   const activeArColor = selectedItem ? { hex: selectedItem.color, name: 'Selected Finish' } : null;
+  const selectedSku = activeArSku;
+
+  const showLeftSidebar = !previewMode && (!isMobileStudio || mobilePanel === 'catalogue' || mobilePanel === 'room');
+  const showRightSidebar = !previewMode && (!isMobileStudio || mobilePanel === 'properties');
 
   return (
     <div ref={shellRef} className="studio-shell">
       {/* Studio Top Bar */}
       <div className="studio-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-          <Link to="/dashboard" className="btn btn--ghost btn--sm" title="Back to Dashboard">
+        <div className="studio-topbar__main" style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          <Link to="/dashboard" className="btn btn--ghost btn--sm" title="Back to Dashboard" style={{ paddingInline: 8 }}>
             <ArrowLeft size={15} />
             <span>Projects</span>
           </Link>
@@ -319,20 +336,22 @@ export default function DesignStudio() {
               border: '1px solid transparent',
               background: 'transparent',
               fontFamily: 'var(--font-serif)',
-              fontSize: '1.2rem',
+              fontSize: '1.15rem',
               fontWeight: 600,
-              padding: '4px 8px',
+              padding: '4px 6px',
               borderRadius: 4,
-              width: 'clamp(180px, 24vw, 300px)',
+              flex: 1,
+              minWidth: 110,
+              maxWidth: 280,
               textOverflow: 'ellipsis',
             }}
           />
 
-          <span className="badge">{project.roomType}</span>
+          <span className="badge" style={{ flexShrink: 0 }}>{project.roomType}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <Camera size={15} color="var(--ink-muted)" />
+        <div className="studio-topbar__cameras" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <Camera size={15} color="var(--ink-muted)" style={{ flexShrink: 0 }} />
           {[
             { id: 'isometric', label: 'Isometric' },
             { id: 'front', label: 'Front' },
@@ -343,7 +362,7 @@ export default function DesignStudio() {
               key={cam.id}
               type="button"
               className={`btn btn--sm ${cameraPreset === cam.id ? 'btn--primary' : 'btn--ghost'}`}
-              style={{ minHeight: 30, padding: '0 10px' }}
+              style={{ minHeight: 32, padding: '0 10px', flexShrink: 0 }}
               onClick={() => setCameraPreset(cam.id)}
             >
               {cam.label}
@@ -352,12 +371,12 @@ export default function DesignStudio() {
         </div>
       </div>
 
-      {/* Main 3-Panel Studio Workspace */}
+      {/* Main 3-Panel Studio Workspace (tabbed below canvas on mobile) */}
       <div
         className="studio-workspace"
         style={previewMode ? { gridTemplateColumns: '1fr' } : undefined}
       >
-        {!previewMode && (
+        {showLeftSidebar && (
           <Sidebar
             activeTab={sidebarTab}
             onSelectTab={setSidebarTab}
@@ -371,10 +390,10 @@ export default function DesignStudio() {
         <div className="studio-canvas-area">
           <div className="studio-overlay-hud">
             <div className="studio-hud-pill font-mono">
-              {project.room.width.toFixed(1)} m × {project.room.depth.toFixed(1)} m ·{' '}
+              {project.room.width.toFixed(1)} × {project.room.depth.toFixed(1)} m ·{' '}
               {project.items.length} items
             </div>
-            <div className="studio-hud-pill">
+            <div className="studio-hud-pill studio-hud-hint-desktop">
               Drag to orbit · Scroll to zoom · Drag furniture to move
             </div>
           </div>
@@ -390,7 +409,101 @@ export default function DesignStudio() {
           />
         </div>
 
-        {!previewMode && (
+        {/* Mobile Selected Quick-Action Strip + 3-Tab Switcher */}
+        {!previewMode && isMobileStudio && (
+          <div style={{ order: -1 }}>
+            {selectedItem && selectedSku && (
+              <div className="studio-mobile-selection">
+                <span style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {selectedSku.name}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--sm"
+                    style={{ minHeight: 32, padding: '0 8px' }}
+                    onClick={() =>
+                      handleUpdateItem(selectedItem.instanceId, {
+                        rotationY: (selectedItem.rotationY || 0) + Math.PI / 2,
+                      })
+                    }
+                  >
+                    <RotateCw size={13} />
+                    <span>+90°</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--sm"
+                    style={{ minHeight: 32, padding: '0 8px' }}
+                    onClick={() => setMobilePanel('properties')}
+                  >
+                    <SlidersHorizontal size={13} />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--danger btn--sm"
+                    style={{ minHeight: 32, padding: '0 8px' }}
+                    aria-label="Remove selected item"
+                    onClick={() => handleDeleteItem(selectedItem.instanceId)}
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="studio-mobile-tabs" role="tablist" aria-label="Studio mobile panels">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobilePanel === 'catalogue'}
+                className={`studio-mobile-tab${mobilePanel === 'catalogue' ? ' is-active' : ''}`}
+                onClick={() => {
+                  setMobilePanel('catalogue');
+                  if (sidebarTab === 'rooms' || sidebarTab === 'materials') {
+                    setSidebarTab('sofas');
+                  }
+                }}
+              >
+                Furniture
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobilePanel === 'properties'}
+                className={`studio-mobile-tab${mobilePanel === 'properties' ? ' is-active' : ''}`}
+                onClick={() => setMobilePanel('properties')}
+              >
+                <span>Properties</span>
+                {selectedItem && (
+                  <span
+                    style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: '50%',
+                      backgroundColor: 'var(--accent)',
+                    }}
+                  />
+                )}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobilePanel === 'room'}
+                className={`studio-mobile-tab${mobilePanel === 'room' ? ' is-active' : ''}`}
+                onClick={() => {
+                  setMobilePanel('room');
+                  setSidebarTab('materials');
+                }}
+              >
+                Room &amp; Finish
+              </button>
+            </div>
+          </div>
+        )}
+
+        {showRightSidebar && (
           <ProductPanel
             project={project}
             selectedItem={selectedItem}
